@@ -1,0 +1,43 @@
+body {
+    font-family:Tahoma;
+    background-color: white;
+    display: flex;
+    margin-top: 50px;
+}
+button {
+    padding:8px 12px;
+    cursor: pointer;
+}
+input {
+    flex: 1;
+    padding: 8px;
+}
+.container {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 15px;
+    background:white;
+    padding: 20px;
+    width: 300px;
+    border-radius: 10;
+    box-shadow: black;
+}
+.card {
+    background-color: white;
+    text-align: center;
+    padding: 20px;
+    border-radius: 12px;
+    width: 300px;
+    box-shadow: black;
+}
+li {
+    margin-top: 10px;
+    padding: 10px;
+    cursor: pointer;
+    border-radius: 5px;
+    background: white;
+}
+li.done {
+    text-decoration: line-through;
+    color: gray;
+}

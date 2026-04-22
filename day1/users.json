@@ -1,0 +1,6 @@
+{
+  "users": [
+    { "name": "Kent", "age": 20, "address": "Davao" },
+    { "name": "John", "age": 25, "address": "Cebu" }
+  ]
+}

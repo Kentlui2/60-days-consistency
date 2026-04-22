@@ -1,0 +1,46 @@
+body {
+    font-family: arial;
+    background: #f4f4f4;
+    display: flex;
+    margin-top: 50px;
+}
+.container {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 15px;
+    background: white;
+    padding: 20px;
+    width: 300px;
+    border-radius: 10px;
+    box-shadow: 0 0 10px rgb(0, 0, 0, 0.1);
+}
+input {
+    flex: 1;
+    padding: 8px;
+}
+button {
+    padding: 8px 12px;
+    cursor: pointer;
+}
+li {
+    margin-top: 10px;
+    padding: 8px;
+    background: #eee;
+    border-radius: 5px;
+    cursor: pointer;
+}
+li:hover{
+    background: #ddd;
+}
+#doneList li {
+    text-decoration: line-through;
+    opacity: 0.6;
+}
+.card {
+    background-color: white;
+    text-align: center;
+    padding: 20px;
+    border-radius: 12px;
+    width: 300px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+}

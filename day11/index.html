@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <link rel="stylesheet" href="style.css">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <div class="container">
+        <div class="card">
+            <h3>TO DO LIST</h3>
+            <input type="text" id="taskInput">
+            <button id="saveTaskBtn">SAVE</button><br>
+            <input type="checkbox" id="showCompletedTask"> Completed</input>
+            <input type="checkbox" id="showAllTask"> All</input>
+            <input type="checkbox" id="showActiveTask"> Active</input>
+
+            <ul id="taskList"> TASKS </ul>
+
+            <p>Total: <span id="totalTask"></span></p>
+            <p>Completed: <span id="completedTotalTask"></span></p>
+
+            <button id="clearCompletedTaskBtn">CLEAR TASKS</button>
+        </div>
+    </div>
+    <script src="sctipt.js"></script>
+</body>
+</html>

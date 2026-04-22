@@ -1,0 +1,28 @@
+body {
+    display: flex;
+    font-family: Tahoma;
+    color: green;
+    align-items: center;
+    text-align: center;
+}
+button {
+    padding: 20px;
+    height: 10px;
+    width: 10px;
+}
+input {
+    padding: 30px;
+}
+.container {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 15px;
+}
+.card {
+    background-color: white;
+    text-align: center;
+    padding: 20px;
+    border-radius: 12px;
+    width: 300px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+}

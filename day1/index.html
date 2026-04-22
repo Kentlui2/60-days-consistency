@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <link rel="stylesheet" href="style.css">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <div class="container">
+        <h1 id="name1">Kroxsss</h1>
+            <p>i am an aspiring software dev</p>
+            <br>
+            <button onclick="changeText()">Click me</button>
+            <button onclick="getData()">get data</button>
+    </div>
+    <br>
+    <div class="fields">
+            <input id="user" placeholder="name">
+            <input id="age" placeholder="age">
+            <input id="address" placeholder="address">
+            <button onclick="update()">Update Name</button>
+            <button onclick="updateAll()">Update All</button>
+    </div>
+    </div>
+    <div class="users-data">
+        <p id="user-name"></p>
+        <p id="user-age"></p>
+        <p id="user-address"></p>
+    </div>
+        <script>
+                    //change h1 text
+                    function changeText() {
+                        document.getElementById("name1").textContent = "CHANGED!";
+                    }
+                    //update h1 text
+                    function update(){
+                        const inputData = document.getElementById("user").value;
+                        document.getElementById("name1").textContent = inputData;
+                    }
+                    //update all fields
+                    function updateAll(){
+                        document.getElementById("name1").textContent = document.getElementById("user").value;
+                        document.getElementById("user-name").textContent = document.getElementById("user").value;
+                        document.getElementById("user-age").textContent = document.getElementById("age").value;
+                        document.getElementById("user-address").textContent = document.getElementById("address").value;
+                    }
+                    //fetch json 
+                    async function getData(){
+                        try {
+                            const response = await fetch("users.json");
+                            const users = await response.json();
+
+                            const {name, age, address} = users;
+
+                            console.log(name, age, address)
+                            
+                            document.getElementById('user-name').textContent = "Name: " + name;
+                            document.getElementById('user-age').textContent = "Age: " + age;
+                            document.getElementById('user-address').textContent = "Address: " + address;
+
+                        } catch (error) {
+                            console.log("Error:", error);
+                        }
+                    }
+        </script>
+</body>
+</html>
