@@ -13,10 +13,10 @@ import {
 import { SafeAreaView } from "react-native-safe-area-context";
 import { router, useLocalSearchParams } from "expo-router";
 import { Feather } from "@expo/vector-icons";
-import { supabase } from "../../src/lib/supabase";
-import { TextInput } from "../../src/components/TextInput";
-import { ErrorMessage } from "../../src/components/ErrorMessage";
-import { SuccessMessage } from "../../src/components/SuccessMessage";
+import { supabase } from "../../lib/supabase";
+import { TextInput } from "../../components/TextInput";
+import { ErrorMessage } from "../../components/ErrorMessage";
+import { SuccessMessage } from "../../components/SuccessMessage";
 
 // ============================================================================
 // Verify Email Screen Component

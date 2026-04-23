@@ -1,7 +1,6 @@
 const taskInput = document.getElementById("taskInput");
 const saveTaskBtn = document.getElementById("saveTaskBtn")
-const taskList = document.getElementById("taskList");
-const completedTaskList = document.getElementById("completedTaskList");
+const taskContainer = document.getElementById("taskContainer");
 const totalTaskEl = document.getElementById("totalTask");
 const completedTaskEl =  document.getElementById("completedTotalTask");
 const showCompletedTask = document.getElementById("showCompletedTask");
@@ -9,6 +8,7 @@ const showAllTask = document.getElementById("showAllTask");
 const showActiveTask = document.getElementById("showActiveTask");
 const clearCompletedTaskBtn = document.getElementById("clearCompletedTaskBtn");
 
+// STATE LAYER
 let filter = "all";
 
 let tasks = [
@@ -16,7 +16,7 @@ let tasks = [
     id: Date.now(),
     text: "code",
     completed: false,
-    createdAt: new Date(),
+    createdAt: Date.now(),
     priority: "high"
     }
 ];
@@ -36,13 +36,13 @@ function handleAddTask(){
         text: value,
         completed: false,
         createdAt: new Date(),
+        priority: "normal"
     });
 
     saveTask();
     renderTask();
     clearInput(taskInput);
 }
-
 
 
 // LOGIC LAYER
@@ -74,15 +74,8 @@ function clearCompletedTask() {
 }
 
  function getFilteredTask(tasks, filter) {
-    //COMPLETED
-    if (filter === "completed") {
-        return tasks.filter(t => t.completed);
-    } 
-
-    //ACTIVE
-    if (filter === "active") {
-        return tasks.filter(t => !t.completed);
-    }
+    if (filter === "completed") return tasks.filter(t => t.completed); //COMPLETED
+    if (filter === "active") return tasks.filter(t => !t.completed);  //ACTIVE
     return tasks; // default all
 } 
 
@@ -99,7 +92,8 @@ function deleteTask(id) {
     renderTask();
 }
 
-function taskCounter() {
+// UI layer
+function Header() {
     const total = tasks.length;
     const completed = tasks.filter(task => task.completed).length;
 
@@ -109,8 +103,17 @@ function taskCounter() {
     completedTaskEl.textContent = `${completed} (${percentage}%)`;
 }
 
-// UI
-function createTaskElement(task) {
+function TaskList(taskArray) {
+    const fragment = document.createDocumentFragment();
+
+    taskArray.forEach(task => {
+        const li = TaskItem(task);
+        fragment.appendChild(li);
+    })
+    return fragment;
+}
+
+function TaskItem(task) {
         const li = document.createElement("li");
 
         const span = document.createElement("span");
@@ -136,11 +139,13 @@ function createTaskElement(task) {
 
                 if (newValue === "") {
                     deleteTask(task.id);
-                } else {
-                    tasks = tasks.map(t => t.id === task.id ? { ...t, text: newValue } : t);
-                    }
-                    saveTask();
-                    renderTask();
+                    return;
+                } 
+                tasks = tasks.map(t => t.id === task.id ? 
+                    { ...t, text: newValue } : t);
+           
+                saveTask();
+                renderTask();
                 }
                 input.addEventListener("blur", saveEdit);
                 input.addEventListener("keydown", (e) => {
@@ -154,33 +159,27 @@ function createTaskElement(task) {
         checkbox.type = "checkbox";
         checkbox.checked = task.completed;
 
-        checkbox.addEventListener("click", () => {
-            toggleTask(task.id);
-        });
+        checkbox.addEventListener("click", () => toggleTask(task.id));
 
         //DELETE BUTTON
         const delBtn = document.createElement("button");
         delBtn.textContent = "X";
         
-        delBtn.addEventListener("click", () => {
-            deleteTask(task.id);
-        });
+        delBtn.addEventListener("click", () => deleteTask(task.id));
 
         li.append(span, checkbox, delBtn); 
         return li;
 }
 
 function renderTask() {
-    taskList.innerHTML = "";
-    completedTaskList.innerHTML = "";
+    taskContainer.innerHTML = "";
 
-    taskCounter();
+    Header();
+
     const displayTask = getFilteredTask(tasks, filter);
-
-    displayTask.forEach(task => {
-        const li = createTaskElement(task);
-        taskList.appendChild(li);
-    });
+    
+    const list = TaskList(displayTask);
+    taskContainer.appendChild(list);
 }
 
 saveTaskBtn.addEventListener("click", handleAddTask);

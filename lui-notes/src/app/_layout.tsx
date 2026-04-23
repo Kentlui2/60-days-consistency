@@ -1,9 +1,9 @@
 // app/_layout.tsx
 import { Stack } from "expo-router";
 import { ThemeProvider, DarkTheme } from "@react-navigation/native";
-import { useAuth } from "../hooks/useAuth";
+import { useAuth } from "../../hooks/useAuth";
 import { View, ActivityIndicator } from "react-native";
-import "../../global.css";
+import "../global.css";
 
 const myTheme = {
   ...DarkTheme,

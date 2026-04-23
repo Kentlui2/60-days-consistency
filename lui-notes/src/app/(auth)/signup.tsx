@@ -13,10 +13,10 @@ import {
 } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 import { router } from "expo-router";
-import { useAuth } from "../../hooks/useAuth";
-import { TextInput } from "../../src/components/TextInput";
-import { PasswordInput } from "../../src/components/PasswordInput";
-import { ErrorMessage } from "../../src/components/ErrorMessage";
+import { useAuth } from "../../../hooks/useAuth";
+import { TextInput } from "../../components/TextInput";
+import { PasswordInput } from "../../components/PasswordInput";
+import { ErrorMessage } from "../../components/ErrorMessage";
 
 // ===========================================================================
 // Signup Screen Component

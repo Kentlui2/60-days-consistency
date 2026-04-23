@@ -1,6 +1,6 @@
 // app/index.tsx
 import { Redirect } from "expo-router";
-import { useAuth } from "../hooks/useAuth";
+import { useAuth } from "../../hooks/useAuth";
 
 export default function Index() {
   const { session, isInitialLoading } = useAuth();

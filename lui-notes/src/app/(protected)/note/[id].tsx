@@ -16,7 +16,7 @@ import { router, useLocalSearchParams } from "expo-router";
 import { SafeAreaView } from "react-native-safe-area-context";
 import { useNotes } from "../../../../hooks/useNotes";
 import { Feather } from "@expo/vector-icons";
-import { supabase } from "../../../../src/lib/supabase";
+import { supabase } from "../../../lib/supabase";
 
 // ============================================================================
 // Note Detail Screen Component
