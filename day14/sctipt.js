@@ -126,7 +126,7 @@ function TaskItem(task) {
         //EDIT MODE (DOUBLE CLICK)
         span.addEventListener("dblclick", (e) => {
             e.stopPropagation();
-
+            
             const input =  document.createElement("input");
             input.type = "text";
             input.value = task.text;
